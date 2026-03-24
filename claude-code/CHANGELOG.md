@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-03-24
+
+### Fixed
+- Claude Code installer now runs with `bash` instead of `sh` to fix syntax error on install
+
 ## [1.0.0] - 2026-03-24
 
 ### Added

@@ -1,5 +1,5 @@
 name: Claude Code
-version: "1.0.0"
+version: "1.0.1"
 slug: claude-code
 description: Run Claude Code AI assistant with full access to your Home Assistant configuration
 url: https://github.com/jrhubott/ha-claude
