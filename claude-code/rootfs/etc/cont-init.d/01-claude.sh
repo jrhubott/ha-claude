@@ -44,16 +44,4 @@ for dir in homeassistant addon_configs addons backup media share ssl; do
     fi
 done
 
-# --- Default working directory ---
-# Set to /homeassistant so running `claude` starts in the HA config dir.
-if ! grep -q 'cd /homeassistant' /root/.bashrc 2>/dev/null; then
-    cat >> /root/.bashrc << 'EOF'
-
-# Start in HA config directory
-if [ -d /homeassistant ] && [ "$(pwd)" = "/root" ]; then
-    cd /homeassistant
-fi
-EOF
-fi
-
 bashio::log.info "Claude Code environment ready."
