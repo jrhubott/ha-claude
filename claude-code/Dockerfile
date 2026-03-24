@@ -30,7 +30,7 @@ RUN ARCH="$(dpkg --print-architecture)" && \
 
 # Install Claude Code via official installer
 # The binary installs to ~/.local/share/claude/ with a symlink at ~/.local/bin/claude
-RUN curl -fsSL https://claude.ai/install.sh | sh
+RUN curl -fsSL https://claude.ai/install.sh | bash
 
 # Ensure claude is available in all shells
 ENV PATH="/root/.local/bin:${PATH}"
