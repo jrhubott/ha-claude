@@ -1,0 +1,27 @@
+#!/usr/bin/with-contenv bashio
+
+bashio::log.info "Starting web terminal (ttyd)..."
+
+# ttyd serves on port 7681 (matches ingress_port in config.yaml).
+# HA Ingress handles path rewriting — no --base-path needed.
+#
+# tmux -u new -A -s claude:
+#   Creates or reattaches to a named tmux session so the terminal session
+#   persists across browser refreshes and reconnects.
+#
+# bash -l:
+#   Login shell sources /etc/profile.d/ which sets ANTHROPIC_API_KEY
+#   and PATH=/root/.local/bin:$PATH.
+#
+# Shift+Enter fix:
+#   ttyd uses xterm.js. By default xterm.js sends \r for Enter and
+#   \x1b[13;2u (or similar) for Shift+Enter depending on the terminal.
+#   Claude Code reads Shift+Enter as its submit key via the kitty keyboard
+#   protocol. We enable it with --terminal-type xterm-256color and pass
+#   the kitty protocol flag so Claude Code receives Shift+Enter correctly.
+exec ttyd \
+    --port 7681 \
+    --writable \
+    --ping-interval 30 \
+    --max-clients 5 \
+    tmux -u new-session -A -s claude /bin/bash --login

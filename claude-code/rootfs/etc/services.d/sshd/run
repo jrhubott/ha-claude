@@ -1,0 +1,9 @@
+#!/usr/bin/with-contenv bashio
+
+if ! bashio::config.true 'ssh_enabled'; then
+    bashio::log.info "SSH is disabled."
+    exec sleep infinity
+fi
+
+bashio::log.info "Starting SSH daemon..."
+exec /usr/sbin/sshd -D -e

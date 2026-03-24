@@ -1,0 +1,43 @@
+name: Claude Code
+version: "1.0.0"
+slug: claude-code
+description: Run Claude Code AI assistant with full access to your Home Assistant configuration
+url: https://github.com/your-username/ha-claude
+arch:
+  - amd64
+  - aarch64
+
+startup: services
+init: false
+
+ingress: true
+ingress_port: 7681
+panel_icon: mdi:console-line
+panel_title: Claude Code
+
+map:
+  - config:rw
+  - all_addon_configs:rw
+  - addons:ro
+  - backup:ro
+  - media:rw
+  - share:rw
+  - ssl:ro
+
+ports:
+  22/tcp: null
+ports_description:
+  22/tcp: SSH access
+
+options:
+  anthropic_api_key: ""
+  ssh_enabled: false
+  ssh_port: 22
+  ssh_authorized_keys: []
+
+schema:
+  anthropic_api_key: password
+  ssh_enabled: bool
+  ssh_port: port
+  ssh_authorized_keys:
+    - str?
